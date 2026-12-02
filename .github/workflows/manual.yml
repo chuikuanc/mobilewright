@@ -30,7 +30,7 @@ jobs:
       - name: Run Mobilewright tests
         uses: reactivecircus/android-emulator-runner@v2
         with:
-          api-level: 37
+          api-level: 36
           arch: x86_64
           profile: Pixel_8
           script: npx mobilewright test --reporter html
