@@ -1,0 +1,33 @@
+name: Mobilewright iOS Tests
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+jobs:
+  test:
+    runs-on: macos-15
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Run iOS tests
+        run: npx mobilewright test --project iOS --reporter html
+
+      - name: Upload iOS HTML report
+        uses: actions/upload-artifact@v4
+        if: ${{ !cancelled() }}
+        with:
+          name: mobilewright-ios-report
+          path: mobilewright-report/
+          retention-days: 30
